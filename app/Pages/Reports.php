@@ -1,0 +1,345 @@
+<?php require_once __DIR__ .'/../pages/partials/pageHeader.php';?>
+
+
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+
+<h2>
+Reports Dashboard
+</h2>
+
+<button class="btn btn-success">
+Export Report
+</button>
+
+</div>
+
+
+<!-- FILTERS -->
+
+<div class="card shadow p-3 mb-4">
+
+<div class="row g-3">
+
+<div class="col-md-4">
+
+<label class="form-label">
+From Date
+</label>
+
+<input type="date" class="form-control">
+
+</div>
+
+<div class="col-md-4">
+
+<label class="form-label">
+To Date
+</label>
+
+<input type="date" class="form-control">
+
+</div>
+
+<div class="col-md-4 d-flex align-items-end">
+
+<button class="btn btn-primary w-100">
+Generate Report
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+
+
+<!-- SUMMARY CARDS -->
+
+<div class="row g-4 mb-4">
+
+<div class="col-md-3">
+
+<div class="card shadow report-card">
+
+<h6>Total Revenue</h6>
+
+<h3>GHS 45,000</h3>
+
+</div>
+
+</div>
+
+
+<div class="col-md-3">
+
+<div class="card shadow report-card">
+
+<h6>Total Sales</h6>
+
+<h3>520</h3>
+
+</div>
+
+</div>
+
+
+<div class="col-md-3">
+
+<div class="card shadow report-card">
+
+<h6>Products Sold</h6>
+
+<h3>1,250</h3>
+
+</div>
+
+</div>
+
+
+<div class="col-md-3">
+
+<div class="card shadow report-card">
+
+<h6>Average Sale</h6>
+
+<h3>GHS 86</h3>
+
+</div>
+
+</div>
+
+</div>
+
+
+
+<!-- CHART PLACEHOLDERS -->
+
+<div class="row g-4 mb-4">
+
+<div class="col-lg-8">
+
+<div class="card shadow">
+
+<div class="card-header">
+
+Sales Trend
+
+</div>
+
+<div class="card-body text-center">
+
+<div style="height:300px;background:#f8f9fa;border-radius:10px;display:flex;align-items:center;justify-content:center;">
+
+📈 Sales Chart Here
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+
+
+<div class="col-lg-4">
+
+<div class="card shadow">
+
+<div class="card-header">
+
+Payment Methods
+
+</div>
+
+<div class="card-body">
+
+<table class="table">
+
+<tr>
+<td>Cash</td>
+<td>55%</td>
+</tr>
+
+<tr>
+<td>Mobile Money</td>
+<td>35%</td>
+</tr>
+
+<tr>
+<td>Card</td>
+<td>10%</td>
+</tr>
+
+</table>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+
+
+<!-- BEST SELLING PRODUCTS -->
+
+<div class="card shadow mb-4">
+
+<div class="card-header">
+
+Best Selling Products
+
+</div>
+
+<div class="card-body">
+
+<table class="table table-hover">
+
+<thead>
+
+<tr>
+
+<th>Product</th>
+<th>Units Sold</th>
+<th>Revenue</th>
+
+</tr>
+
+</thead>
+
+<tbody>
+
+<tr>
+
+<td>Coca Cola</td>
+<td>350</td>
+<td>GHS 5,250</td>
+
+</tr>
+
+<tr>
+
+<td>Bread</td>
+<td>220</td>
+<td>GHS 2,640</td>
+
+</tr>
+
+<tr>
+
+<td>Rice</td>
+<td>150</td>
+<td>GHS 12,000</td>
+
+</tr>
+
+</tbody>
+
+</table>
+
+</div>
+
+</div>
+
+
+
+<!-- INVENTORY STATUS -->
+
+<div class="card shadow">
+
+<div class="card-header">
+
+Inventory Status
+
+</div>
+
+<div class="card-body">
+
+<table class="table table-hover">
+
+<thead>
+
+<tr>
+
+<th>Product</th>
+<th>Current Stock</th>
+<th>Status</th>
+
+</tr>
+
+</thead>
+
+<tbody>
+
+<tr>
+
+<td>Coca Cola</td>
+
+<td>120</td>
+
+<td>
+
+<span class="badge bg-success">
+
+In Stock
+
+</span>
+
+</td>
+
+</tr>
+
+
+<tr>
+
+<td>Bread</td>
+
+<td>10</td>
+
+<td>
+
+<span class="badge bg-warning">
+
+Low Stock
+
+</span>
+
+</td>
+
+</tr>
+
+
+<tr>
+
+<td>Rice</td>
+
+<td>0</td>
+
+<td>
+
+<span class="badge bg-danger">
+
+Out Of Stock
+
+</span>
+
+</td>
+
+</tr>
+
+</tbody>
+
+</table>
+
+</div>
+
+</div>
+
+
+
+
+<?php require_once __DIR__ .'/../pages/partials/pageFooter.php';?>

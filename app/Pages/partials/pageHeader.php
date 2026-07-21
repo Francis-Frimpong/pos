@@ -163,6 +163,10 @@ border-radius:15px;
     border-radius:5px;
 }
 
+.report-card{
+    padding:20px;
+}
+
 
 </style>
 
