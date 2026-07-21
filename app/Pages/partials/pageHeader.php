@@ -135,6 +135,34 @@ body{
 
 }
 
+.main-card{
+    border:none;
+    border-radius:15px;
+}
+
+.summary-card{
+    background:#0d6efd;
+    color:white;
+    border-radius:15px;
+}
+
+.summary-card{
+    padding:20px;
+
+border-radius:15px;
+
+}
+
+
+.form-control,
+.form-select{
+    border-radius:10px;
+}
+
+.btn{
+    border-radius:5px;
+}
+
 
 </style>
 
