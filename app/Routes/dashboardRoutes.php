@@ -1,5 +1,5 @@
 <?php
 return [
-    'GET /dashboard' => ['DashboardController', 'dashboardPage'],
+    'GET /dashboard' => ['DashboardController', 'index'],
     
 ];

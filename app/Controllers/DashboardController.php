@@ -19,11 +19,8 @@ class DashboardController
     // }
 
 
-    public function dashboardPage()
+    public function index()
     {
-
-        
-
         $pageTitle = 'Dashboard';
 
         require __DIR__ . '/../Pages/Dashboard.php';
