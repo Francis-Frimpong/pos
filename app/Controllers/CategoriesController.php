@@ -57,8 +57,13 @@ class CategoriesController
 
     }
 
-    function delete()
+    function destroy()
     {
+        if($_SERVER["REQUEST_METHOD"] === 'POST'){
+            $categoryId = trim($_POST['category_id']);
 
+            $this->category->delete($categoryId);
+            header('Location: /pos/categories');
+        }
     }
 }

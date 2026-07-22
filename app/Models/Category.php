@@ -1,6 +1,6 @@
 <?php
 namespace App\Models;
-
+USE Exception;
 USE PDO;
 
 class Category
@@ -38,8 +38,35 @@ class Category
         $stmt->execute([$name]);
         return $stmt;
     }
+
+    public function update($name)
+    {
+        try{
+
+            $sql = "UPDATE categories SET name = ? WHERE id = ?";
+            $stmt = $this->pdo->prepare($sql);
+            $stmt->execute([$name]);
+            $stmt->rowCount();
+        }catch(Exception $e){
+            echo $e->getMessage();
+        }
+    }
+
+    public function delete($id)
+    {
+        $sql = "
+            DELETE FROM categories
+            WHERE id = ?
+            AND NOT EXISTS(
+                SELECT 1
+                FROM products
+                WHERE category_id = ?
+            )
+        ";
+
+        $stmt = $this->pdo->prepare($sql);
+        $stmt->execute([$id, $id]);
+        return $stmt->rowCount();
+    }
 }
 
-// SELECT categories.name, products.name
-// FROM categories
-// LEFT JOIN products ON products.category_id = categories.id;

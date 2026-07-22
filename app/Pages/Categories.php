@@ -101,12 +101,15 @@ data-bs-target="#addCategory">
 
         </button>
 
+        <form action="/pos/categories/delete" method="POST">
+            <input type="hidden" name="category_id" value="<?= $category['id'] ?>">
+            <button class="btn btn-sm btn-danger">
+    
+                Delete
+    
+            </button>
 
-        <button class="btn btn-sm btn-danger">
-
-        Delete
-
-        </button>
+        </form>
 
 
         </td>
