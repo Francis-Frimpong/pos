@@ -13,7 +13,7 @@ $navLinks = [
   $currentUri = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
 
   // strip base path
-  $basePath = '/swift_inventory';
+  $basePath = '/pos';
   if (strpos($currentUri, $basePath) === 0) {
       $currentUri = substr($currentUri, strlen($basePath));
   }

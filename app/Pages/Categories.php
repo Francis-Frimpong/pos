@@ -31,136 +31,91 @@ data-bs-target="#addCategory">
 
 
 <table class="table table-hover">
+<?php if(empty($categories)):?>
+    <h3 class="text-center text-muted my-4">No product has been added!</h3>
+<?php else:?>
+    <thead>
 
+    <tr>
 
-<thead>
+    <th>
+    #
+    </th>
 
-<tr>
+    <th>
+    Category Name
+    </th>
 
-<th>
-#
-</th>
+    <th>
+    Products
+    </th>
 
-<th>
-Category Name
-</th>
+    <th>
+    Created Date
+    </th>
 
-<th>
-Products
-</th>
+    <th>
+    Action
+    </th>
 
-<th>
-Created Date
-</th>
 
-<th>
-Action
-</th>
+    </tr>
 
 
-</tr>
+    </thead>
+    <?php foreach($categories AS $category):?>
 
 
-</thead>
 
+        <tbody>
 
 
-<tbody>
+        <tr>
 
+        <td>
+            <?= htmlspecialchars($category['id']) ?>
+        </td>
 
-<tr>
 
-<td>
-1
-</td>
+        <td>
+            <?= htmlspecialchars($category['name']) ?>
+        </td>
 
 
-<td>
-Beverages
-</td>
+        <td>
+            <?= htmlspecialchars($category['quantity']) ?> Products
+        </td>
 
 
-<td>
-25 Products
-</td>
+        <td>
+            <?= (new DateTime($category['created_at']))->format('d F Y') ?>
+        </td>
 
 
-<td>
-21 July 2026
-</td>
+        <td>
 
 
-<td>
+        <button class="btn btn-sm btn-warning">
 
+        Edit
 
-<button class="btn btn-sm btn-warning">
+        </button>
 
-Edit
 
-</button>
+        <button class="btn btn-sm btn-danger">
 
+        Delete
 
-<button class="btn btn-sm btn-danger">
+        </button>
 
-Delete
 
-</button>
+        </td>
 
 
-</td>
-
-
-</tr>
-
-
-
-
-<tr>
-
-<td>
-2
-</td>
-
-
-<td>
-Food Items
-</td>
-
-
-<td>
-40 Products
-</td>
-
-
-<td>
-20 July 2026
-</td>
-
-
-<td>
-
-
-<button class="btn btn-sm btn-warning">
-
-Edit
-
-</button>
-
-
-<button class="btn btn-sm btn-danger">
-
-Delete
-
-</button>
-
-
-</td>
-
-
-</tr>
-
-
-</tbody>
+        </tr>
+        </tbody>
+<?php endforeach?>
+<?php endif?>
 
 
 </table>
@@ -218,38 +173,39 @@ Category Name
 
 </label>
 
+<form method="POST" action="/pos/categories">
 
-<input 
-type="text"
-class="form-control"
-placeholder="Enter category name">
+    <input 
+        type="text"
+        class="form-control"
+        name="category"
+        placeholder="Enter category name">
 
+    <div class="modal-footer">
 
-</div>
-
-
-
-<div class="modal-footer">
-
-
-<button 
-class="btn btn-secondary"
-data-bs-dismiss="modal">
-
-Close
-
-</button>
+        <button 
+            type="button"
+            class="btn btn-secondary"
+            data-bs-dismiss="modal">
+            Close
+        </button>
 
 
+        <button 
+            type="submit"
+            class="btn btn-primary">
+            Save Category
+        </button>
 
-<button class="btn btn-primary">
+    </div>
 
-Save Category
-
-</button>
+</form>
 
 
 </div>
+
+
+
 
 
 
