@@ -1,29 +1,88 @@
 <?php
 namespace App\Controllers;
 
-// require_once __DIR__ . '/../Database/Database.php';
-// require_once __DIR__ . '/../Models/Dashboard.php';
+use App\Database\Database;
+use App\Models\Product;
+use App\Models\Category;
 
-// use App\Database\Database;
-// use App\Models\Dashboard;
+require_once __DIR__ . '/../Database/Database.php';
+require_once __DIR__ . '/../Models/Product.php';
+require_once __DIR__ . '/../Models/Category.php';
+
 
 class ProductsController
 {
 
-    // private $dashboard;
+    private $product;
+    private $category;
 
-    // public function __construct()
-    // {
-    //     $pdo = Database::getConnection();
-    //     $this->dashboard = new Dashboard($pdo);
-    // }
+    public function __construct()
+    {
+        $pdo = Database::getConnection();
+        $this->product = new Product($pdo);
+        $this->category = new Category($pdo);
+    }
 
 
     public function index()
     {
+        $products = $this->product->all();
         $pageTitle = 'Products';
 
         require __DIR__ . '/../Pages/Products.php';
 
+    }
+
+    public function create()
+    {
+        $categories = $this->category->all();
+        $pageTitle = "Add Product";
+
+        require __DIR__ .'/../Pages/AddProduct.php';
+
+    }
+
+    public function store()
+    {
+        if($_SERVER["REQUEST_METHOD"] != 'POST'){
+            return;
+        }
+
+        $productName = trim($_POST['name'] ?? '');
+        $productDescription = trim($_POST['description']);
+        $productCategory = trim($_POST['category']);
+        $costPrice = trim($_POST['cost-price']);
+        $sellingPrice = trim($_POST['selling-price']);
+
+        if(
+            empty($productName) || 
+            empty($productDescription) || 
+            empty($productCategory) || 
+            empty($costPrice) || 
+            empty($sellingPrice) 
+        
+        ){
+            header('Location:/pos/products');
+            exit;
+        }
+
+        $this->product->create($productName, $productDescription, $productCategory, $costPrice, $sellingPrice);
+
+        header('Location:/pos/products');
+        exit;
+
+
+        
+    }
+
+    
+
+    public function destroy()
+    {
+        if($_SERVER['REQUEST_METHOD'] === 'POST'){
+            $productId = trim($_POST['product_id']);
+
+            $this->product->delete($productId);
+        }
     }
 }

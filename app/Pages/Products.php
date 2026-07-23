@@ -8,11 +8,11 @@ Products
 </h2>
 
 
-<button class="btn btn-primary">
+<a class="btn btn-primary" href="/pos/products/add">
 
 + Add Product
 
-</button>
+</a>
 
 
 </div>
@@ -27,109 +27,90 @@ Products
 
 
 <table class="table table-hover">
+<?php if(empty($products)):?>
+    <h3 class="text-center text-muted my-4">No product has been added!</h3>
+<?php else:?>
 
 
-<thead>
+    <thead>
 
-<tr>
+    <tr>
 
-<th>#</th>
-<th>Name</th>
-<th>Category</th>
-<th>Cost Price</th>
-<th>Selling Price</th>
-<th>Stock</th>
-<th>Action</th>
+    <th>#</th>
+    <th>Name</th>
+    <th>Category</th>
+    <th>Cost Price</th>
+    <th>Selling Price</th>
+    <th>Stock</th>
+    <th>Action</th>
 
-</tr>
+    </tr>
 
-</thead>
-
-
-
-<tbody>
-
-
-<tr>
-
-<td>1</td>
-
-<td>Coca Cola</td>
-
-<td>Beverages</td>
-
-<td>GHS 10</td>
-
-<td>GHS 15</td>
-
-<td>
-<span class="badge bg-success">
-100
-</span>
-</td>
-
-
-<td>
-
-<button class="btn btn-warning btn-sm">
-Edit
-</button>
-
-
-<button class="btn btn-danger btn-sm">
-Delete
-</button>
-
-
-</td>
-
-
-</tr>
+    </thead>
 
 
 
+    <tbody>
+    <?php foreach($products as $product):?>
 
-<tr>
+    <tr>
 
-<td>2</td>
+    <td><?= htmlspecialchars($product['id']) ?></td>
 
-<td>Bread</td>
+    <td><?= htmlspecialchars($product['name']) ?></td>
 
-<td>Food</td>
+    <td><?= htmlspecialchars($product['category_name']) ?></td>
 
-<td>GHS 8</td>
+    <td><?= $product['cost_price'] ?></td>
 
-<td>GHS 12</td>
+    <td><?= $product['selling_price'] ?></td>
 
-<td>
+    <td>
+   <span class="<?=
+    $product['quantity'] == 0
+        ? 'badge bg-danger'
+        : ($product['quantity'] <= 10
+            ? 'badge bg-warning'
+            : 'badge bg-success')
+    ?>">
 
-<span class="badge bg-warning">
-10
-</span>
+        <?= htmlspecialchars($product['quantity']) ?>
 
-</td>
-
-
-<td>
-
-<button class="btn btn-warning btn-sm">
-Edit
-</button>
-
-
-<button class="btn btn-danger btn-sm">
-Delete
-</button>
+    </span>
+    </td>
 
 
-</td>
+    <td>
+
+    <button class="btn btn-warning btn-sm">
+    Edit
+    </button>
+
+    <form
+        action="/pos/products/delete"
+        method="POST"
+        class="mb-0">
+
+        <input
+            type="hidden"
+            name="product_id"
+        
+        />
+
+        <button class="btn btn-danger btn-sm">
+        Delete
+        </button>
+    </form>
 
 
-</tr>
+    </td>
 
 
+    </tr>
+
+<?php endforeach; ?>
 </tbody>
-
+<?php endif;?>
 
 </table>
 

@@ -32,95 +32,107 @@ data-bs-target="#addCategory">
 
 <table class="table table-hover">
 <?php if(empty($categories)):?>
-    <h3 class="text-center text-muted my-4">No product has been added!</h3>
+    <h3 class="text-center text-muted my-4">No category has been added!</h3>
 <?php else:?>
     <thead>
 
-    <tr>
+<tr>
 
     <th>
-    #
+        #
     </th>
 
     <th>
-    Category Name
+        Category Name
     </th>
 
     <th>
-    Products
+        Products
     </th>
 
     <th>
-    Created Date
+        Created Date
     </th>
 
     <th>
-    Action
+        Action
     </th>
 
+</tr>
 
-    </tr>
-
-
-    </thead>
-    <?php foreach($categories AS $category):?>
+</thead>
 
 
+<tbody>
 
-        <tbody>
+<?php foreach($categories AS $category): ?>
 
+<tr>
 
-        <tr>
-
-        <td>
-            <?= htmlspecialchars($category['id']) ?>
-        </td>
-
-
-        <td>
-            <?= htmlspecialchars($category['name']) ?>
-        </td>
+    <td>
+        <?= htmlspecialchars($category['id']) ?>
+    </td>
 
 
-        <td>
-            <?= htmlspecialchars($category['quantity']) ?> Products
-        </td>
+    <td>
+        <?= htmlspecialchars($category['name']) ?>
+    </td>
 
 
-        <td>
-            <?= (new DateTime($category['created_at']))->format('d F Y') ?>
-        </td>
+    <td>
+        <?= htmlspecialchars($category['quantity'] ?? 0) ?> Products
+    </td>
 
 
-        <td>
+    <td>
+        <?= (new DateTime($category['created_at']))->format('d F Y') ?>
+    </td>
 
 
-        <a
-            href="/pos/categories/edit?id=<?= $category['id'] ?>"
-            class="btn btn-sm btn-warning"
-        >
+    <td>
 
-        Edit
+        <div class="d-flex gap-2 align-items-center">
 
-        </a>
+            <a
+                href="/pos/categories/edit?id=<?= $category['id'] ?>"
+                class="btn btn-sm btn-warning">
 
-        <form action="/pos/categories/delete" method="POST">
-            <input type="hidden" name="category_id" value="<?= $category['id'] ?>">
-            <button class="btn btn-sm btn-danger">
-    
-                Delete
-    
-            </button>
+                Edit
 
-        </form>
+            </a>
 
 
-        </td>
+            <form 
+                action="/pos/categories/delete" 
+                method="POST"
+                class="mb-0">
+
+                <input 
+                    type="hidden" 
+                    name="category_id" 
+                    value="<?= $category['id'] ?>">
 
 
-        </tr>
-        </tbody>
-<?php endforeach?>
+                <button 
+                    type="submit"
+                    class="btn btn-sm btn-danger">
+
+                    Delete
+
+                </button>
+
+            </form>
+
+        </div>
+
+    </td>
+
+
+</tr>
+
+<?php endforeach; ?>
+
+</tbody>
 <?php endif?>
 
 
@@ -194,31 +206,7 @@ Category Name
             class="btn btn-secondary"
             data-bs-dismiss="modal">
             Close
-        </button>
-
-
-        <button 
-            type="submit"
-            class="btn btn-primary">
-            Save Category
-        </button>
-
-    </div>
-
-</form>
-
-
-</div>
-
-
-
-
-
-
-</div>
-
-
-</div>
+        </bu
 
 <?php require_once __DIR__ .'/../pages/partials/pageFooter.php';?>
 

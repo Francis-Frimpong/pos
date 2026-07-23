@@ -84,7 +84,7 @@ class CategoriesController
        }
     }
 
-    function destroy()
+    public function destroy()
     {
         if($_SERVER["REQUEST_METHOD"] === 'POST'){
             $categoryId = trim($_POST['category_id']);
