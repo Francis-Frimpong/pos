@@ -95,11 +95,14 @@ data-bs-target="#addCategory">
         <td>
 
 
-        <button class="btn btn-sm btn-warning">
+        <a
+            href="/pos/categories/edit?id=<?= $category['id'] ?>"
+            class="btn btn-sm btn-warning"
+        >
 
         Edit
 
-        </button>
+        </a>
 
         <form action="/pos/categories/delete" method="POST">
             <input type="hidden" name="category_id" value="<?= $category['id'] ?>">

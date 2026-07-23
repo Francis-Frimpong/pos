@@ -39,16 +39,27 @@ class Category
         return $stmt;
     }
 
-    public function update($name)
+
+   public function find($id)
+    {
+        $sql = "SELECT id, name FROM categories WHERE id = ?";
+
+        $stmt = $this->pdo->prepare($sql);
+        $stmt->execute([$id]);
+
+        return $stmt->fetch(PDO::FETCH_ASSOC);
+    }
+
+    public function update($name, $id)
     {
         try{
 
             $sql = "UPDATE categories SET name = ? WHERE id = ?";
             $stmt = $this->pdo->prepare($sql);
-            $stmt->execute([$name]);
+            $stmt->execute([$name, $id]);
             $stmt->rowCount();
         }catch(Exception $e){
-            echo $e->getMessage();
+            throw $e;
         }
     }
 

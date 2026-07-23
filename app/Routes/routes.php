@@ -2,6 +2,7 @@
 return array_merge(
     require __DIR__ .'/dashboardRoutes.php',
     require __DIR__ .'/categoriesRoutes.php',
+    require __DIR__ .'/editCategoryRoutes.php',
     require __DIR__ .'/productsRoutes.php',
     require __DIR__ .'/StockinRoutes.php',
     require __DIR__ .'/PosRoutes.php',
