@@ -82,26 +82,40 @@ Products
 
     <td>
 
-    <button class="btn btn-warning btn-sm">
-    Edit
-    </button>
+    
+             <div class="d-flex gap-2 align-items-center">
 
-    <form
-        action="/pos/products/delete"
-        method="POST"
-        class="mb-0">
+            <a
+                href="/pos/products/edit?id=<?= $product['id'] ?>"
+                class="btn btn-sm btn-warning">
 
-        <input
-            type="hidden"
-            name="product_id"
-        
-        />
+                Edit
 
-        <button class="btn btn-danger btn-sm">
-        Delete
-        </button>
-    </form>
+            </a>
 
+
+            <form 
+                action="/pos/products/delete" 
+                method="POST"
+                class="mb-0">
+
+                <input 
+                    type="hidden" 
+                    name="product_id" 
+                    value="<?= $product['id'] ?>">
+
+
+                <button 
+                    type="submit"
+                    class="btn btn-sm btn-danger">
+
+                    Delete
+
+                </button>
+
+            </form>
+
+        </div>
 
     </td>
 

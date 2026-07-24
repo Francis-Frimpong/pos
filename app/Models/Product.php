@@ -42,14 +42,34 @@ class Product
 
     }
 
-    public function find()
+    public function find($id)
     {
+        $sql = "SELECT id, name,description,category_id,cost_price, selling_price FROM products WHERE id = ?";
 
+        $stmt = $this->pdo->prepare($sql);
+        $stmt->execute([$id]);
+
+        return $stmt->fetch(PDO::FETCH_ASSOC);
     }
 
-    public function update()
-    {
 
+    public function update($productName, $productDescription, $productCategory, $costPrice, $sellingPrice,$id)
+    {
+          try{
+
+            $sql = "UPDATE products 
+                    SET name = ?, 
+                        description = ?,
+                        category_id = ?,
+                        cost_price = ?,
+                        selling_price = ?
+                      WHERE id = ?";
+            $stmt = $this->pdo->prepare($sql);
+            $stmt->execute([$productName, $productDescription, $productCategory, $costPrice, $sellingPrice, $id]);
+            $stmt->rowCount();
+        }catch(Exception $e){
+            throw $e;
+        }
     }
 
     public function delete($id)

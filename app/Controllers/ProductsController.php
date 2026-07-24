@@ -75,7 +75,39 @@ class ProductsController
         
     }
 
-    
+   public function edit()
+   {
+        $categories = $this->category->all();
+
+        $pageTitle = "Edit Product";
+
+        $id = $_GET['id'] ?? null;
+
+        if(!$id){
+            header('Location: /pos/products');
+            exit; 
+        }
+
+        $product = $this->product->find($id);
+        require __DIR__ . '/../Pages/EditProduct.php';
+   }
+
+    public function update()
+    {
+        if($_SERVER['REQUEST_METHOD'] === 'POST'){
+            $id = $_POST['id'];
+
+            $productName = trim($_POST['name'] ?? '');
+            $productDescription = trim($_POST['description']);
+            $productCategory = trim($_POST['category']);
+            $costPrice = trim($_POST['cost-price']);
+            $sellingPrice = trim($_POST['selling-price']);
+
+            $this->product->update($productName,$productDescription,$productCategory,$costPrice,$sellingPrice,$id);
+
+            header('Location: /pos/products');
+        }
+    }
 
     public function destroy()
     {
@@ -83,6 +115,7 @@ class ProductsController
             $productId = trim($_POST['product_id']);
 
             $this->product->delete($productId);
+            header('location: /pos/products');
         }
     }
 }
