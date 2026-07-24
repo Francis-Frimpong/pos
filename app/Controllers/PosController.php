@@ -32,6 +32,7 @@ class PosController
     {
         session_start();
 
+        
         $productId = $_POST['product_id'];
 
         $quantity = $_POST['quantity'];

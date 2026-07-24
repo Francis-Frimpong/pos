@@ -57,78 +57,9 @@ $total = $subtotal;
                     <div class="card-body">
 
 
-                        <h5 class="mb-3">
-                            Customer Information
-                        </h5>
-
-
                         <form 
                             method="POST"
                             action="/pos/sales/add-item">
-
-
-
-                            <div class="row">
-
-
-                                <div class="col-md-6 mb-3">
-
-
-                                    <label class="form-label">
-                                        Customer Name
-                                    </label>
-
-
-                                    <input
-                                        type="text"
-                                        name="customer_name"
-                                        class="form-control"
-                                        placeholder="Walk-in Customer">
-
-
-                                </div>
-
-
-
-
-                                <div class="col-md-6 mb-3">
-
-
-                                    <label class="form-label">
-                                        Payment Method
-                                    </label>
-
-
-                                    <select
-                                        name="payment_method"
-                                        class="form-select">
-
-
-                                        <option value="Cash">
-                                            Cash
-                                        </option>
-
-
-                                        <option value="Mobile Money">
-                                            Mobile Money
-                                        </option>
-
-
-                                        <option value="Card">
-                                            Card
-                                        </option>
-
-
-                                    </select>
-
-
-                                </div>
-
-
-                            </div>
-
-
-
 
 
                             <!-- ADD PRODUCT -->
@@ -458,7 +389,66 @@ $total = $subtotal;
                             method="POST"
                             action="/pos/sales/store">
 
+                            
+                            <div class="row">
 
+
+                                <h5 class="mb-3">
+                                    Customer Information
+                                </h5>
+                                <div class="col-md-6 mb-3">
+                                    
+                                    
+                                    <label class="form-label">
+                                        Customer Name
+                                    </label>
+                                    
+                                    
+                                    <input
+                                    type="text"
+                                    name="customer_name"
+                                    class="form-control"
+                                    placeholder="Walk-in Customer">
+                                    
+                                    
+                                </div>
+                                
+                                
+                                
+                                
+                                <div class="col-md-6 mb-3">
+                                    
+                                    
+                                    <label class="form-label">
+                                        Payment Method
+                                    </label>
+                                    
+                                    
+                                    <select
+                                    name="payment_method"
+                                    class="form-select">
+                                    
+                                    
+                                    <option value="Cash">
+                                        Cash
+                                    </option>
+                                    
+                                    
+                                    <option value="Mobile Money">
+                                        Mobile Money
+                                    </option>
+                                    
+                                    
+                                    <option value="Card">
+                                        Card
+                                    </option>
+                                    
+                                    
+                                </select>
+                                
+                                
+                            </div>
+                        </div>
 
                             <button
                                 type="submit"
@@ -505,60 +495,12 @@ $total = $subtotal;
 
                     <div class="card-body">
 
-
-                        <h6 class="text-center">
-
-                            Receipt Preview
-
-                        </h6>
-
-
-                        <hr>
-
-
-
-                        <p>
-                            Customer:
-                            Francis
-                        </p>
-
-
-
-                        <p>
-                            Payment:
-                            Cash
-                        </p>
-
-
-
-
-                        <p>
-                            Items:
-                            3
-                        </p>
-
-
-
-                        <p>
-                            Total:
-                            GHS 72.00
-                        </p>
-
-
-
-
-                        <hr>
-
-
-
                         <a
                             href="/pos/receipt"
                             class="btn btn-primary w-100">
 
-
                             Preview Receipt
-
-
+                            
                         </a>
 
 
