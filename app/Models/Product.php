@@ -82,4 +82,17 @@ class Product
         $stmt->execute([$id]);
         return $stmt->rowCount();
     }
+
+    public function increaseStock($productId,$quantity)
+    {
+        $sql = "
+            UPDATE categories 
+                SET quantity = quantity + ?
+            WHERE id = ?
+        ";
+
+        $stmt = $this->pdo->prepare($sql);
+        $stmt->execute([$productId, $quantity]);
+        return $stmt;
+    }
 }
