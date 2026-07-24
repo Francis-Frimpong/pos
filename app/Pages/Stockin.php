@@ -28,7 +28,7 @@ Stock In
 
 
 <!-- FORM -->
-
+<form method="POST" action="/pos/stockin">
 
 <div class="col-lg-5">
 
@@ -54,28 +54,20 @@ Product
 </label>
 
 
-<select class="form-select">
+<select class="form-select" name="product_id">
 
 
 <option>
 Select Product
 </option>
 
+<?php foreach($products as $product): ?>
 
-<option>
-Coca Cola
+<option value="<?= $product['id'] ?>">
+    <?= htmlspecialchars($product['name']) ?>
 </option>
 
-
-<option>
-Bread
-</option>
-
-
-<option>
-Rice
-</option>
-
+<?php endforeach ?>
 
 </select>
 
@@ -99,6 +91,7 @@ Quantity Received
 <input 
 type="number"
 class="form-control"
+name="quantity"
 placeholder="Enter quantity">
 
 
@@ -121,6 +114,7 @@ Cost Price
 <input 
 type="number"
 class="form-control"
+name="cost_price"
 placeholder="Purchase price">
 
 
@@ -143,6 +137,7 @@ Supplier (Optional)
 <input 
 type="text"
 class="form-control"
+name="supplier"
 placeholder="Supplier name">
 
 
@@ -164,6 +159,7 @@ Date
 
 <input 
 type="date"
+name="date"
 class="form-control">
 
 
@@ -184,6 +180,7 @@ Save Stock In
 </div>
 
 
+</form>
 </div>
 
 
@@ -400,6 +397,6 @@ GHS 400
 
 </div>
 
-
+<?php require_once __DIR__ .'/../pages/partials/pageFooter.php';?>
 
 

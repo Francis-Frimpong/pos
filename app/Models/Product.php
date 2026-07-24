@@ -86,13 +86,13 @@ class Product
     public function increaseStock($productId,$quantity)
     {
         $sql = "
-            UPDATE categories 
+            UPDATE products 
                 SET quantity = quantity + ?
             WHERE id = ?
         ";
 
         $stmt = $this->pdo->prepare($sql);
-        $stmt->execute([$productId, $quantity]);
+        $stmt->execute([$quantity, $productId]);
         return $stmt;
     }
 }

@@ -13,7 +13,7 @@ class StockIn
 
     public function create($productId, $quantity,$costPrice,$date,$supplier)
     {
-        $sql = "INSERT INTO stock_in (product_id, quantity, cost_price, date, supplier)";
+        $sql = "INSERT INTO stock_in (product_id, quantity, cost_price, date, supplier) VALUES (?,?,?,?,?)";
 
         $stmt = $this->pdo->prepare($sql);
         $stmt->execute([$productId,$quantity,$costPrice,$date,$supplier]);

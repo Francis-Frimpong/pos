@@ -3,6 +3,7 @@ namespace App\Controllers;
 
 require_once __DIR__ . '/../Database/Database.php';
 require_once __DIR__ . '/../Models/StockIn.php';
+require_once __DIR__ . '/../Models/Product.php';
 
 use App\Database\Database;
 use App\Models\StockIn;
@@ -18,6 +19,7 @@ class StockInController
     {
         $pdo = Database::getConnection();
         $this->stockIn = new StockIn($pdo);
+        $this->product = new Product($pdo);
     }
 
 
