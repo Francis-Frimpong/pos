@@ -3,19 +3,29 @@ namespace App\Controllers;
 
 require_once __DIR__ . '/../Database/Database.php';
 require_once __DIR__ . '/../Models/Product.php';
+require_once __DIR__ . '/../Models/Pos.php';
 
+use PDO;
 use App\Database\Database;
 use App\Models\Product;
+use App\Models\Pos;
+USE Exception;
+
+
 
 class PosController
 {
 
     private $product;
+    private $pdo;
+    private $pos;
 
     public function __construct()
     {
         $pdo = Database::getConnection();
+        $this->pdo = $pdo;
         $this->product = new Product($pdo);
+        $this->pos = new Pos($pdo);
     }
 
 
@@ -104,6 +114,83 @@ class PosController
 
     public function store()
     {
-        
+        if($_SERVER['REQUEST_METHOD'] !== 'POST'){
+            return;
+        }
+
+
+        $customerName = trim($_POST['customer_name']);
+        $paymentMethod = trim($_POST['payment_method']);
+
+
+        $totalAmount = 0;
+
+        foreach($_SESSION['cart'] as $item){
+
+            $totalAmount += $item['subtotal'];
+
+        }
+
+
+        try {
+           
+            $this->pdo->beginTransaction();
+
+
+            // Create sale first
+            $saleId = $this->pos->createSale(
+                $customerName,
+                $paymentMethod,
+                $totalAmount
+            );
+           
+
+            // Generate invoice
+            $invoiceNumber = "INV-" . str_pad($saleId, 6, "0", STR_PAD_LEFT);
+
+
+
+            // Update invoice number
+            $this->pos->updateInvoiceNumber(
+                $saleId,
+                $invoiceNumber
+            );
+
+
+            foreach($_SESSION['cart'] as $item){
+
+                $this->pos->createSaleItem(
+                    $saleId,
+                    $item['product_id'],
+                    $item['quantity'],
+                    $item['price'],
+                    $item['subtotal']
+                );
+
+
+                $this->product->decreaseStock(
+                    $item['product_id'],
+                    $item['quantity']
+                );
+
+            }
+
+
+            $this->pdo->commit();
+
+
+            unset($_SESSION['cart']);
+
+
+        } catch(Exception $e){
+
+            $this->pdo->rollBack();
+
+            echo $e->getMessage();
+
+        }
+
+         header('Location:/pos/sales');
+
     }
 }

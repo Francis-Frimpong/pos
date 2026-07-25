@@ -1,5 +1,5 @@
 <?php
-// session_start();
+session_start();
 
 $routes = require __DIR__ . '/../app/Routes/routes.php';
 

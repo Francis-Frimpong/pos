@@ -95,4 +95,16 @@ class Product
         $stmt->execute([$quantity, $productId]);
         return $stmt;
     }
+    public function decreaseStock($productId,$quantity)
+    {
+        $sql = "
+            UPDATE products 
+                SET quantity = quantity - ?
+            WHERE id = ?
+        ";
+
+        $stmt = $this->pdo->prepare($sql);
+        $stmt->execute([$quantity, $productId]);
+        return $stmt;
+    }
 }

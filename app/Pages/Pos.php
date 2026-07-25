@@ -1,5 +1,4 @@
 <?php
-session_start();
 $totalItems = 0;
 $subtotal = 0;
 
@@ -387,7 +386,7 @@ $total = $subtotal;
 
                         <form 
                             method="POST"
-                            action="/pos/sales/store">
+                            action="/pos/sales">
 
                             
                             <div class="row">
