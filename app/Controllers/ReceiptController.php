@@ -4,16 +4,16 @@ namespace App\Controllers;
 require_once __DIR__ . '/../Database/Database.php';
 require_once __DIR__ . '/../Models/Pos.php';
 
-use PDO;
+
 use App\Database\Database;
 use App\Models\Pos;
 
 
 class ReceiptController
 {
-    private $pdo;
-    private $pos;
 
+    private $pos;
+    private $pdo;
 
     public function __construct()
     {

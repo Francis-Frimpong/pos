@@ -345,11 +345,11 @@ Francis
 <td>
 
 
-<button class="btn btn-sm btn-primary">
+<a class="btn btn-sm btn-primary" href=" /pos/receipt?id=<?= htmlspecialchars($transaction['id']) ?>">
 
 View Receipt
 
-</button>
+</a>
 
 
 </td>

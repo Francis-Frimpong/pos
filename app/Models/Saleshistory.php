@@ -51,7 +51,9 @@ class Saleshistory
 
     public function getAllTransactions()
     {
-        $sql = "SELECT * FROM sales";
+        $sql = "SELECT *
+                FROM sales
+                ORDER BY created_at DESC;";
         $stmt = $this->pdo->prepare($sql);
         $stmt->execute();
         return $stmt->fetchAll(PDO::FETCH_ASSOC);

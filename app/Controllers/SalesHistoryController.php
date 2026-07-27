@@ -3,19 +3,26 @@ namespace App\Controllers;
 
 require_once __DIR__ . '/../Database/Database.php';
 require_once __DIR__ . '/../Models/Saleshistory.php';
+require_once __DIR__ . '/../Models/Pos.php';
+
 
 use App\Database\Database;
 use App\Models\Saleshistory;
+use App\Models\Pos;
+
 
 class SaleshistoryController
 {
 
     private $saleshistory;
+    private $pos;
+
 
 
     public function __construct()
     {
         $pdo = Database::getConnection();
+        $this->pos = new Pos($pdo);
         $this->saleshistory = new Saleshistory($pdo);
     }
 
@@ -32,5 +39,16 @@ class SaleshistoryController
 
         require __DIR__ . '/../Pages/Saleshistory.php';
 
+    }
+
+    public function show()
+    {
+        $saleId = $_GET['id'];
+
+        $sale = $this->pos->findSale($saleId);
+
+        $items = $this->pos->findSaleItems($saleId);
+
+        require "../app/Pages/receipt.php";
     }
 }
