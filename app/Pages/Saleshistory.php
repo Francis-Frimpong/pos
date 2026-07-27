@@ -14,11 +14,11 @@ Sales History
 </h2>
 
 
-<button class="btn btn-primary">
+<a class="btn btn-primary" href="/pos/sales">
 
 + New Sale
 
-</button>
+</a>
 
 
 </div>
@@ -45,7 +45,7 @@ Today's Sales
 
 
 <h3>
-GHS 2,450
+GHS <?= htmlspecialchars($todayTotal['today_sales']) ?>
 </h3>
 
 
@@ -70,7 +70,7 @@ Transactions Today
 
 
 <h3>
-35
+<?= htmlspecialchars($todayTransaction['transaction']) ?>
 </h3>
 
 
@@ -95,7 +95,7 @@ Average Sale
 
 
 <h3>
-GHS 70
+    GHS <?= number_format($averageSale['avg_sale'], 2) ?>
 </h3>
 
 
@@ -229,7 +229,9 @@ All Sales Transactions
 
 
 <table class="table table-hover align-middle">
-
+<?php if (empty($getTransactions)):?>
+    <h3 class="text-center text-muted my-4">No transaction recorded.</h3>
+<?php else:?>    
 
 <thead>
 
@@ -283,31 +285,37 @@ Action
 
 <tbody>
 
-
+<?php foreach($getTransactions as $transaction):?>
 
 <tr>
 
 
 <td>
 
-INV-00001
+<?= htmlspecialchars($transaction['invoice_number']) ?>
 
 </td>
 
 
 <td>
 
-Walk-in Customer
+<?= htmlspecialchars($transaction['customer_name']) ?>
 
 </td>
 
 
 <td>
 
-<span class="badge bg-success">
-
-Cash
-
+<span class="badge <?php 
+    if ($transaction['payment_method'] === 'Cash') {
+        echo 'bg-success';
+    } elseif ($transaction['payment_method'] === 'Mobile Money') {
+        echo 'bg-warning';
+    } else {
+        echo 'bg-primary';
+    }
+?>">
+    <?= htmlspecialchars($transaction['payment_method']) ?>
 </span>
 
 </td>
@@ -315,7 +323,7 @@ Cash
 
 <td>
 
-GHS 150
+GHS <?= htmlspecialchars($transaction['total_amount']) ?>
 
 </td>
 
@@ -329,7 +337,7 @@ Francis
 
 <td>
 
-21/07/2026
+     <?= (new DateTime($transaction['created_at']))->format('d F Y') ?>
 
 </td>
 
@@ -350,150 +358,12 @@ View Receipt
 
 </tr>
 
-
-
-
-
-
-<tr>
-
-
-<td>
-
-INV-00002
-
-</td>
-
-
-<td>
-
-Kwame
-
-</td>
-
-
-<td>
-
-<span class="badge bg-warning">
-
-Mobile Money
-
-</span>
-
-</td>
-
-
-<td>
-
-GHS 85
-
-</td>
-
-
-<td>
-
-Francis
-
-</td>
-
-
-<td>
-
-21/07/2026
-
-</td>
-
-
-<td>
-
-
-<button class="btn btn-sm btn-primary">
-
-View Receipt
-
-</button>
-
-
-</td>
-
-
-
-</tr>
-
-
-
-
-
-
-<tr>
-
-
-<td>
-
-INV-00003
-
-</td>
-
-
-<td>
-
-Ama
-
-</td>
-
-
-<td>
-
-<span class="badge bg-info">
-
-Card
-
-</span>
-
-</td>
-
-
-<td>
-
-GHS 230
-
-</td>
-
-
-<td>
-
-Francis
-
-</td>
-
-
-<td>
-
-20/07/2026
-
-</td>
-
-
-<td>
-
-
-<button class="btn btn-sm btn-primary">
-
-View Receipt
-
-</button>
-
-
-</td>
-
-
-
-</tr>
-
+<?php endforeach?>
 
 
 </tbody>
 
+<?php endif?>
 
 </table>
 
