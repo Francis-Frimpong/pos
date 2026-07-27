@@ -124,7 +124,7 @@ button {
         </span>
 
         <span>
-            INV-000001
+            <?= htmlspecialchars($sale['invoice_number']) ?>
         </span>
 
     </div>
@@ -137,7 +137,7 @@ button {
         </span>
 
         <span>
-            24 July 2026
+              <?= (new DateTime($sale['created_at']))->format('d F Y') ?>
         </span>
 
     </div>
@@ -150,7 +150,7 @@ button {
         </span>
 
         <span>
-            Walk-in Customer
+            <?= htmlspecialchars($sale['customer_name']) ?>
         </span>
 
     </div>
@@ -163,7 +163,7 @@ button {
         </span>
 
         <span>
-            Cash
+            <?= htmlspecialchars($sale['payment_method']) ?>
         </span>
 
     </div>
@@ -180,55 +180,26 @@ button {
         </span>
 
         <span>
-            Total
-        </span>
-
-    </div>
-
-
-    <div class="item">
-
-        <span>
-            Coca Cola x2
-        </span>
-
-        <span>
-            30.00
-        </span>
-
-    </div>
-
-
-    <div class="item">
-
-        <span>
-            Bread x3
-        </span>
-
-        <span>
-            45.00
-        </span>
-
-    </div>
-
-
-
-    <hr>
-
-
-
-    <div class="row">
-
-        <span>
             Subtotal
         </span>
 
-        <span>
-            GHS 75.00
-        </span>
-
     </div>
 
+
+    <?php foreach($items as $item): ?>
+    <div class="item">
+        <span>
+            <?= htmlspecialchars($item['product_name']) ?> x<?= htmlspecialchars($item['quantity']) ?>
+        </span>
+
+        <span>
+            <?= htmlspecialchars($item['subtotal']) ?>
+        </span>
+        
+    </div>
+    <?php endforeach ?>
+
+    <hr>
 
     <div class="row total">
 
@@ -237,7 +208,7 @@ button {
         </span>
 
         <span>
-            GHS 75.00
+            GHS <?= htmlspecialchars($sale['total_amount']) ?>
         </span>
 
     </div>

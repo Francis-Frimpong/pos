@@ -5,5 +5,6 @@ return [
 
     // cart route
     'POST /sales/add-item'=> ['PosController', 'addItem']
+
     
 ];

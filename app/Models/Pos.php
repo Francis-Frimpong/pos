@@ -75,4 +75,40 @@ class Pos
 
         return $stmt;
     }
+
+     public function findSale($id)
+    {
+        $sql = "
+            SELECT *
+            FROM sales
+            WHERE id = ?
+        ";
+
+        $stmt = $this->pdo->prepare($sql);
+
+        $stmt->execute([$id]);
+
+        return $stmt->fetch(PDO::FETCH_ASSOC);
+    }
+
+    public function findSaleItems($saleId)
+    {
+        $sql = "
+            SELECT 
+                sale_items.*,
+                products.name AS product_name
+            FROM sale_items
+
+            JOIN products
+            ON sale_items.product_id = products.id
+
+            WHERE sale_id = ?
+        ";
+
+        $stmt = $this->pdo->prepare($sql);
+
+        $stmt->execute([$saleId]);
+
+        return $stmt->fetchAll(PDO::FETCH_ASSOC);
+    }
 }

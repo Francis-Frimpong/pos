@@ -178,8 +178,10 @@ class PosController
 
             $this->pdo->commit();
 
-
             unset($_SESSION['cart']);
+
+            header("Location: /pos/receipt?id=".$saleId);
+            exit;
 
 
         } catch(Exception $e){
@@ -190,7 +192,7 @@ class PosController
 
         }
 
-         header('Location:/pos/sales');
+       
 
     }
 }

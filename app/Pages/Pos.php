@@ -482,35 +482,6 @@ $total = $subtotal;
                 </div>
 
 
-
-
-
-
-                <!-- RECEIPT PREVIEW -->
-
-
-                <div class="card shadow-sm mt-4">
-
-
-                    <div class="card-body">
-
-                        <a
-                            href="/pos/receipt"
-                            class="btn btn-primary w-100">
-
-                            Preview Receipt
-                            
-                        </a>
-
-
-
-                    </div>
-
-
-                </div>
-
-
-
             </div>
 
 
