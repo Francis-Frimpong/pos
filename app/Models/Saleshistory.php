@@ -58,4 +58,18 @@ class Saleshistory
         $stmt->execute();
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
+
+    public function filterTransactions($fromDate, $toDate)
+    {
+        $sql = "
+            SELECT *
+            FROM sales
+            WHERE DATE(created_at) BETWEEN ? AND ?
+            ORDER BY created_at DESC;
+        ";
+
+        $stmt = $this->pdo->prepare($sql);
+        $stmt->execute([$fromDate, $toDate]);
+        return $stmt->fetchAll(PDO::FETCH_ASSOC);
+    }
 }

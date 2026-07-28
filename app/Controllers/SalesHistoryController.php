@@ -14,7 +14,7 @@ use App\Models\Pos;
 class SaleshistoryController
 {
 
-    private $saleshistory;
+    private $sales;
     private $pos;
 
 
@@ -23,18 +23,29 @@ class SaleshistoryController
     {
         $pdo = Database::getConnection();
         $this->pos = new Pos($pdo);
-        $this->saleshistory = new Saleshistory($pdo);
+        $this->sales = new Saleshistory($pdo);
     }
 
 
     public function index()
     {
         $pageTitle = 'Sales History';
-        $todayTotal = $this->saleshistory->getTodayTotal();
-        $todayTransaction = $this->saleshistory->getTodayTransaction();
-        $averageSale = $this->saleshistory->getAverageSale();
+        $todayTotal = $this->sales->getTodayTotal();
+        $todayTransaction = $this->sales->getTodayTransaction();
+        $averageSale = $this->sales->getAverageSale();
 
-        $getTransactions = $this->saleshistory->getAllTransactions();
+         if(isset($_GET['from_date']) && isset($_GET['to_date'])){
+
+            $transactions = $this->sales->filterTransactions(
+                $_GET['from_date'],
+                $_GET['to_date']
+            );
+
+            } else {
+
+                $transactions = $this->sales->getAllTransactions();
+
+        }
 
 
         require __DIR__ . '/../Pages/Saleshistory.php';
@@ -51,4 +62,5 @@ class SaleshistoryController
 
         require "../app/Pages/receipt.php";
     }
+
 }

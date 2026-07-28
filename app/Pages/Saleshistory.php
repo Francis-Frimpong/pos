@@ -114,95 +114,55 @@ Average Sale
 
 
 
-<!-- FILTER AREA -->
+<form method="GET" action="/pos/sales-history">
 
+    <div class="card shadow p-3 mb-4">
 
-<div class="card shadow p-3 mb-4">
+        <div class="row g-3">
 
+            <div class="col-md-5">
 
-<div class="row g-3">
+                <label class="form-label">
+                    From Date
+                </label>
 
+                <input
+                    type="date"
+                    name="from_date"
+                    class="form-control">
 
-<div class="col-md-5">
+            </div>
 
+            <div class="col-md-5">
 
-<label class="form-label">
+                <label class="form-label">
+                    To Date
+                </label>
 
-Search Invoice / Customer
+                <input
+                    type="date"
+                    name="to_date"
+                    class="form-control">
 
-</label>
+            </div>
 
+            <div class="col-md-2 d-flex align-items-end">
 
-<input 
-class="form-control"
-placeholder="INV-00001 or customer name">
+                <button
+                    type="submit"
+                    class="btn btn-primary w-100">
 
+                    🔍 Search
 
-</div>
+                </button>
 
+            </div>
 
+        </div>
 
+    </div>
 
-<div class="col-md-3">
-
-
-<label class="form-label">
-
-From Date
-
-</label>
-
-
-<input 
-type="date"
-class="form-control">
-
-
-</div>
-
-
-
-
-<div class="col-md-3">
-
-
-<label class="form-label">
-
-To Date
-
-</label>
-
-
-<input 
-type="date"
-class="form-control">
-
-
-</div>
-
-
-
-
-<div class="col-md-1 d-flex align-items-end">
-
-
-<button class="btn btn-primary w-100">
-
-🔍
-
-</button>
-
-
-</div>
-
-
-
-</div>
-
-
-</div>
-
-
+</form>
 
 
 
@@ -229,7 +189,7 @@ All Sales Transactions
 
 
 <table class="table table-hover align-middle">
-<?php if (empty($getTransactions)):?>
+<?php if (empty($transactions)):?>
     <h3 class="text-center text-muted my-4">No transaction recorded.</h3>
 <?php else:?>    
 
@@ -285,7 +245,7 @@ Action
 
 <tbody>
 
-<?php foreach($getTransactions as $transaction):?>
+<?php foreach($transactions as $transaction):?>
 
 <tr>
 
