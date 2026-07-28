@@ -447,6 +447,23 @@ $total = $subtotal;
                                 
                                 
                             </div>
+
+                             <div class="col-md-6 mb-3">
+                                    
+                                    
+                                    <label class="form-label">
+                                        Cashier
+                                    </label>
+                                    
+                                    
+                                    <input
+                                    type="text"
+                                    name="cashier_name"
+                                    class="form-control"
+                                    placeholder="Cashier">
+                                    
+                                    
+                                </div>
                         </div>
 
                             <button

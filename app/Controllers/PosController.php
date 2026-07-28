@@ -121,6 +121,7 @@ class PosController
 
         $customerName = trim($_POST['customer_name']);
         $paymentMethod = trim($_POST['payment_method']);
+        $cashier = trim($_POST['cashier_name']);
 
 
         $totalAmount = 0;
@@ -141,6 +142,7 @@ class PosController
             $saleId = $this->pos->createSale(
                 $customerName,
                 $paymentMethod,
+                $cashier,
                 $totalAmount
             );
            

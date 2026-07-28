@@ -168,6 +168,18 @@ button {
 
     </div>
 
+    <div class="row">
+
+        <span>
+            Cashier:
+        </span>
+
+        <span>
+            <?= htmlspecialchars($sale['cashier_name']) ?>
+        </span>
+
+    </div>
+
 
 
     <hr>

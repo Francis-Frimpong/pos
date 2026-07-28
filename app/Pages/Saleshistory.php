@@ -45,7 +45,7 @@ Today's Sales
 
 
 <h3>
-GHS <?= htmlspecialchars($todayTotal['today_sales']) ?>
+GHS <?= htmlspecialchars($todayTotal['today_sales'] ?? 0.00) ?>
 </h3>
 
 
@@ -290,7 +290,7 @@ GHS <?= htmlspecialchars($transaction['total_amount']) ?>
 
 <td>
 
-Francis
+<?= htmlspecialchars($transaction['cashier_name']) ?>
 
 </td>
 

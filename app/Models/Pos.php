@@ -12,21 +12,23 @@ class Pos
         $this->pdo = $pdo;
     }
 
-    public function createSale($customer_name,$payment_method,$total_amount)
+    public function createSale($customer_name,$payment_method,$cashier,$total_amount)
     {
         $sql = "
             INSERT INTO sales (
                     customer_name, 
                     payment_method,
+                    cashier_name,
                     total_amount
                 )
-            VALUES(?,?,?)
+            VALUES(?,?,?,?)
         ";
        
         $stmt = $this->pdo->prepare($sql);
         $stmt->execute([
             $customer_name,
             $payment_method,
+            $cashier,
             $total_amount
         ]);
         
