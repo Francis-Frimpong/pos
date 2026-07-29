@@ -31,21 +31,26 @@ class ReportsController
             );
 
             $totalSales = $this->reports->totalSales(
-                 $_GET['start_date'],
+                $_GET['start_date'],
                 $_GET['end_date']
             );
 
             $productSold = $this->reports->productSold(
-                 $_GET['start_date'],
+                $_GET['start_date'],
                 $_GET['end_date']
             );
 
             $averageAmount = $this->reports->averageAmount(
-                 $_GET['start_date'],
+                $_GET['start_date'],
                 $_GET['end_date']
             );
 
             $bestSellingProds = $this->reports->bestSellingProd(
+                $_GET['start_date'],
+                $_GET['end_date']
+            );
+
+            $inventoryStatus = $this->reports->inventoryStatus(
                 $_GET['start_date'],
                 $_GET['end_date']
             );

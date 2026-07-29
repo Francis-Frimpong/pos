@@ -251,7 +251,9 @@ Inventory Status
 <div class="card-body">
 
 <table class="table table-hover">
-
+<?php if (empty($inventoryStatus)):?>
+    <h3 class="text-center text-muted my-4">No report generated.</h3>
+<?php else:?>   
 <thead>
 
 <tr>
@@ -265,18 +267,32 @@ Inventory Status
 </thead>
 
 <tbody>
-
+<?php foreach($inventoryStatus as $status):?>
 <tr>
 
-<td>Coca Cola</td>
+<td><?= htmlspecialchars($status['name']) ?></td>
 
-<td>120</td>
+<td><?= htmlspecialchars($status['quantity']) ?></td>
 
 <td>
 
-<span class="badge bg-success">
+<span class="<?php
+    if($status['quantity'] <= 10){
+        echo 'badge bg-warning';
+        }elseif ($status['quantity'] === 0){
+            echo 'badge bg-danger';
+            }else{
+            echo 'badge bg-success';
+        }
+?>">
 
-In Stock
+<?php if($status['quantity'] <= 10): ?>
+    Low Stock
+<?php elseif($status['quantity'] === 0): ?>
+    Out of Stock
+<?php else: ?>
+    In Stock
+<?php endif ?>
 
 </span>
 
@@ -284,45 +300,9 @@ In Stock
 
 </tr>
 
-
-<tr>
-
-<td>Bread</td>
-
-<td>10</td>
-
-<td>
-
-<span class="badge bg-warning">
-
-Low Stock
-
-</span>
-
-</td>
-
-</tr>
-
-
-<tr>
-
-<td>Rice</td>
-
-<td>0</td>
-
-<td>
-
-<span class="badge bg-danger">
-
-Out Of Stock
-
-</span>
-
-</td>
-
-</tr>
-
+<?php endforeach?>
 </tbody>
+<?php endif?>
 
 </table>
 
