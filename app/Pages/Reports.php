@@ -22,32 +22,34 @@ Export Report
 <div class="row g-3">
 
 <div class="col-md-4">
+<form method="GET">
 
-<label class="form-label">
-From Date
-</label>
-
-<input type="date" class="form-control">
-
+    <label class="form-label">
+        From Date
+    </label>
+    
+    <input type="date" class="form-control" name="start_date">
+    
 </div>
 
 <div class="col-md-4">
-
-<label class="form-label">
-To Date
-</label>
-
-<input type="date" class="form-control">
-
+    
+    <label class="form-label">
+        To Date
+    </label>
+    
+    <input type="date" class="form-control" name="end_date">
+    
 </div>
 
 <div class="col-md-4 d-flex align-items-end">
-
-<button class="btn btn-primary w-100">
-Generate Report
-</button>
-
+    
+    <button class="btn btn-primary w-100">
+        Generate Report
+    </button>
+    
 </div>
+</form>
 
 </div>
 
@@ -65,7 +67,7 @@ Generate Report
 
 <h6>Total Revenue</h6>
 
-<h3>GHS 45,000</h3>
+<h3>GHS <?= number_format(htmlspecialchars($periodRevenue['revenue'] ?? 0), 2) ?></h3>
 
 </div>
 
@@ -78,7 +80,7 @@ Generate Report
 
 <h6>Total Sales</h6>
 
-<h3>520</h3>
+<h3><?= htmlspecialchars($totalSales['total_sales'] ?? 0) ?></h3>
 
 </div>
 
@@ -91,7 +93,7 @@ Generate Report
 
 <h6>Products Sold</h6>
 
-<h3>1,250</h3>
+<h3><?= htmlspecialchars($productSold['product_sold'] ?? 0) ?></h3>
 
 </div>
 
@@ -104,7 +106,7 @@ Generate Report
 
 <h6>Average Sale</h6>
 
-<h3>GHS 86</h3>
+<h3>GHS <?= number_format(htmlspecialchars($averageAmount['average_amount'] ?? 0), 2)?></h3>
 
 </div>
 

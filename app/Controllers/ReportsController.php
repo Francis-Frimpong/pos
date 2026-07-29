@@ -1,27 +1,50 @@
 <?php
 namespace App\Controllers;
 
-// require_once __DIR__ . '/../Database/Database.php';
-// require_once __DIR__ . '/../Models/Dashboard.php';
+require_once __DIR__ . '/../Database/Database.php';
+require_once __DIR__ . '/../Models/Reports.php';
 
-// use App\Database\Database;
-// use App\Models\Dashboard;
+use App\Database\Database;
+use App\Models\Reports;
 
 class ReportsController
 {
 
-    // private $dashboard;
+    private $reports;
 
-    // public function __construct()
-    // {
-    //     $pdo = Database::getConnection();
-    //     $this->dashboard = new Dashboard($pdo);
-    // }
+    public function __construct()
+    {
+        $pdo = Database::getConnection();
+        $this->reports = new Reports($pdo);
+    }
 
 
     public function index()
     {
         $pageTitle = 'Reports';
+
+        $periodRevenue = [];
+        if(isset($_GET['start_date']) && isset($_GET['end_date'])){
+            $periodRevenue = $this->reports->totalPeriodRevenue(
+                $_GET['start_date'],
+                $_GET['end_date']
+            );
+
+            $totalSales = $this->reports->totalSales(
+                 $_GET['start_date'],
+                $_GET['end_date']
+            );
+
+            $productSold = $this->reports->productSold(
+                 $_GET['start_date'],
+                $_GET['end_date']
+            );
+
+            $averageAmount = $this->reports->averageAmount(
+                 $_GET['start_date'],
+                $_GET['end_date']
+            );
+        }
 
         require __DIR__ . '/../Pages/Reports.php';
 
