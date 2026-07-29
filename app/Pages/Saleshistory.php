@@ -45,7 +45,7 @@ Today's Sales
 
 
 <h3>
-GHS <?= htmlspecialchars($todayTotal['today_sales'] ?? 0.00) ?>
+GHS <?= number_format(htmlspecialchars($todayTotal['today_sales'] ?? 0), 2) ?>
 </h3>
 
 
@@ -95,7 +95,7 @@ Average Sale
 
 
 <h3>
-    GHS <?= number_format($averageSale['avg_sale'], 2) ?>
+    GHS <?= number_format(htmlspecialchars($averageSale['avg_sale'] ?? 0), 2) ?>
 </h3>
 
 
