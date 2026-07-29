@@ -200,6 +200,9 @@ Best Selling Products
 <div class="card-body">
 
 <table class="table table-hover">
+<?php if (empty($bestSellingProds)):?>
+    <h3 class="text-center text-muted my-4">No report generated.</h3>
+<?php else:?>    
 
 <thead>
 
@@ -214,32 +217,18 @@ Best Selling Products
 </thead>
 
 <tbody>
+    <?php foreach($bestSellingProds as $bestproduct):?>
 
 <tr>
 
-<td>Coca Cola</td>
-<td>350</td>
-<td>GHS 5,250</td>
+<td><?= htmlspecialchars($bestproduct['name']) ?></td>
+<td><?= htmlspecialchars($bestproduct['unit_sold']) ?></td>
+<td>GHS <?= number_format(htmlspecialchars($bestproduct['revenue'] ?? 0),2) ?></td>
 
 </tr>
-
-<tr>
-
-<td>Bread</td>
-<td>220</td>
-<td>GHS 2,640</td>
-
-</tr>
-
-<tr>
-
-<td>Rice</td>
-<td>150</td>
-<td>GHS 12,000</td>
-
-</tr>
-
+<?php endforeach?>
 </tbody>
+<?php endif?>
 
 </table>
 

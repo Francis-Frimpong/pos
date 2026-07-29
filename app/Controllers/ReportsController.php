@@ -44,6 +44,11 @@ class ReportsController
                  $_GET['start_date'],
                 $_GET['end_date']
             );
+
+            $bestSellingProds = $this->reports->bestSellingProd(
+                $_GET['start_date'],
+                $_GET['end_date']
+            );
         }
 
         require __DIR__ . '/../Pages/Reports.php';

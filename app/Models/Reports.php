@@ -62,4 +62,25 @@ class Reports
         return  $stmt->fetch(PDO::FETCH_ASSOC);
 
     }
+
+    public function bestSellingProd($startDate, $endDate)
+    {
+        $sql = "
+            SELECT
+                products.name,
+                SUM(sale_items.quantity) AS unit_sold,
+                SUM(sale_items.subtotal) AS revenue
+            FROM products
+            LEFT JOIN sale_items
+                ON products.id = sale_items.product_id
+            WHERE DATE(sale_items.created_at) BETWEEN ? AND ?
+            GROUP BY products.id, products.name
+            ORDER BY unit_sold DESC
+            LIMIT 10
+        ";
+
+        $stmt = $this->pdo->prepare($sql);
+        $stmt->execute([$startDate, $endDate]);
+        return $stmt->fetchAll(PDO::FETCH_ASSOC);
+    }
 }
