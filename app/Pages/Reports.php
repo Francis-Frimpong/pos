@@ -163,20 +163,21 @@ Payment Methods
 
 <table class="table">
 
-<tr>
-<td>Cash</td>
-<td>55%</td>
-</tr>
+<?php foreach($paymentMethods as $method): ?>
 
 <tr>
-<td>Mobile Money</td>
-<td>35%</td>
+
+<td>
+<?= htmlspecialchars($method['usage_count']) ?>
+</td>
+
+<td>
+<?= htmlspecialchars(round($method['percentage'], 2) ?? 0) ?>%
+</td>
+
 </tr>
 
-<tr>
-<td>Card</td>
-<td>10%</td>
-</tr>
+<?php endforeach; ?>
 
 </table>
 

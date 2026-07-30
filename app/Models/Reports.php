@@ -121,4 +121,34 @@ class Reports
         $stmt->execute([$startDate, $endDate]);
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
+
+    public function paymentMethods($startDate, $endDate)
+    {
+        $sql = "
+            SELECT
+                payment_method,
+                COUNT(*) AS usage_count
+            FROM sales
+            WHERE DATE(created_at) BETWEEN ? AND ?
+            GROUP BY payment_method
+        ";
+
+         $stmt = $this->pdo->prepare($sql);
+        $stmt->execute([$startDate, $endDate]);
+        return $stmt->fetchAll(PDO::FETCH_ASSOC);
+    }
+
+    public function transactionCount($startDate, $endDate)
+    {
+        $sql = "
+            SELECT COUNT(*) AS total_transactions
+            FROM sales
+            WHERE DATE(created_at) BETWEEN ? AND ?
+        ";
+
+        $stmt = $this->pdo->prepare($sql);
+        $stmt->execute([$startDate, $endDate]);
+
+        return $stmt->fetch(PDO::FETCH_ASSOC);
+    }
 }

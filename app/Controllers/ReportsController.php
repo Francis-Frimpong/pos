@@ -25,6 +25,8 @@ class ReportsController
 
         $periodRevenue = [];
         $salesTrend = [];
+
+        
         if(isset($_GET['start_date']) && isset($_GET['end_date'])){
             $periodRevenue = $this->reports->totalPeriodRevenue(
                 $_GET['start_date'],
@@ -60,6 +62,28 @@ class ReportsController
                 $_GET['start_date'],
                 $_GET['end_date']
             );
+
+            $paymentMethods = $this->reports->paymentMethods(
+                $_GET['start_date'],
+                $_GET['end_date']
+            );
+
+            $transactionCount = $this->reports->transactionCount(
+                $_GET['start_date'],
+                $_GET['end_date']
+            );
+
+            // percentage calculations
+           if($transactionCount['total_transactions'] > 0){
+
+                foreach($paymentMethods as &$method){
+
+                    $method['percentage'] =
+                        ($method['usage_count'] / $transactionCount['total_transactions']) * 100;
+
+                }
+
+            }
         }
 
         require __DIR__ . '/../Pages/Reports.php';
