@@ -24,6 +24,7 @@ class ReportsController
         $pageTitle = 'Reports';
 
         $periodRevenue = [];
+        $salesTrend = [];
         if(isset($_GET['start_date']) && isset($_GET['end_date'])){
             $periodRevenue = $this->reports->totalPeriodRevenue(
                 $_GET['start_date'],
@@ -51,6 +52,11 @@ class ReportsController
             );
 
             $inventoryStatus = $this->reports->inventoryStatus(
+                $_GET['start_date'],
+                $_GET['end_date']
+            );
+
+            $salesTrend = $this->reports->salesTrend(
                 $_GET['start_date'],
                 $_GET['end_date']
             );

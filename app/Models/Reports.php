@@ -104,4 +104,21 @@ class Reports
         $stmt->execute([$startDate, $endDate]);
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
+
+    public function salesTrend($startDate, $endDate)
+    {
+       $sql = "
+        SELECT
+            DATE(created_at) AS sale_date,
+            SUM(total_amount) AS amount
+        FROM sales
+        WHERE DATE(created_at) BETWEEN ? AND ?
+        GROUP BY DATE(created_at)
+        ORDER BY DATE(created_at)
+    ";
+
+        $stmt = $this->pdo->prepare($sql);
+        $stmt->execute([$startDate, $endDate]);
+        return $stmt->fetchAll(PDO::FETCH_ASSOC);
+    }
 }

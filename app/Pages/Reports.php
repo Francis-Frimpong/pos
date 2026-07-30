@@ -133,8 +133,11 @@ Sales Trend
 <div class="card-body text-center">
 
 <div style="height:300px;background:#f8f9fa;border-radius:10px;display:flex;align-items:center;justify-content:center;">
-
-📈 Sales Chart Here
+<?php if(empty($salesTrend)):?>
+<h1>📈 Sales Chart Here</h1>
+<?php else:?>
+<canvas id="salesChart"></canvas>
+<?php endif?>
 
 </div>
 
@@ -309,7 +312,6 @@ Inventory Status
 </div>
 
 </div>
-
 
 
 
