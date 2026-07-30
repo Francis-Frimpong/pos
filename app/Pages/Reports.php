@@ -162,22 +162,25 @@ Payment Methods
 <div class="card-body">
 
 <table class="table">
-
+<?php if(empty($paymentMethods)):?>
+    report not generated
+<?php else:?>
 <?php foreach($paymentMethods as $method): ?>
 
 <tr>
 
 <td>
-<?= htmlspecialchars($method['payment_meth']) ?>
+<?= htmlspecialchars($method['payment_method']) ?>
 </td>
 
 <td>
-<?= htmlspecialchars(round($method['percentage'], 2) ?? 0) ?>%
+<?= htmlspecialchars(round($method['percentage'], 2)) ?>%
 </td>
 
 </tr>
 
 <?php endforeach; ?>
+<?php endif?>
 
 </table>
 

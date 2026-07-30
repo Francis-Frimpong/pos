@@ -76,9 +76,9 @@ class ReportsController
             // percentage calculations
            if($transactionCount['total_transactions'] > 0){
 
-                foreach($paymentMethods as &$method){
+               foreach($paymentMethods as $key => $method){
 
-                    $method['percentage'] =
+                    $paymentMethods[$key]['percentage'] =
                         ($method['usage_count'] / $transactionCount['total_transactions']) * 100;
 
                 }
