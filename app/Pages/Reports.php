@@ -168,7 +168,7 @@ Payment Methods
 <tr>
 
 <td>
-<?= htmlspecialchars($method['usage_count']) ?>
+<?= htmlspecialchars($method['payment_meth']) ?>
 </td>
 
 <td>
