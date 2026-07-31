@@ -22,10 +22,19 @@ class DashboardController
     public function index()
     {
         $pageTitle = 'Dashboard';
+
         $todaysTotal = $this->dashboard->getTodayTotal();
+
         $totalTransactions = $this->dashboard->totalTransaction();
+
         $productTotal = $this->dashboard->totalProduct();
+
         $lowStock = $this->dashboard->lowStock();
+
+        $lowStockTable = $this->dashboard->lowStockTable();
+
+        $recentSales = $this->dashboard->recentSale();
+
 
         require __DIR__ . '/../Pages/Dashboard.php';
 

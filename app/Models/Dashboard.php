@@ -64,4 +64,38 @@ class Dashboard
         $stmt->execute();
         return $stmt->fetch(PDO::FETCH_ASSOC);
     }
+
+    public function lowStockTable()
+    {
+        $sql = "
+            SELECT
+                name,
+                quantity
+            FROM products
+            WHERE quantity <= 10;
+            LIMIT 5
+
+        ";
+        $stmt =$this->pdo->prepare($sql);
+        $stmt->execute();
+        return $stmt->fetchAll(PDO::FETCH_ASSOC);
+    }
+
+    public function recentSale()
+    {
+        $sql = "
+            SELECT
+                invoice_number,
+                customer_name,
+                total_amount,
+                created_at
+            FROM sales
+            ORDER BY created_at DESC
+            LIMIT 10;
+        ";
+
+        $stmt =$this->pdo->prepare($sql);
+        $stmt->execute();
+        return $stmt->fetchAll(PDO::FETCH_ASSOC);
+    }
 }

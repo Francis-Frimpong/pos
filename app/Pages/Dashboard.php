@@ -174,7 +174,9 @@ Recent Sales
 
 
 <table class="table">
-
+<?php if (empty($recentSales)):?>
+    <h3 class="text-center text-muted my-4">No sales has been made.</h3>
+<?php else:?>    
 
 <thead>
 
@@ -206,54 +208,30 @@ Date
 
 <tbody>
 
-
+<?php foreach($recentSales as $sales):?>
 <tr>
 
 <td>
-INV-00001
+    <?= htmlspecialchars($sales['invoice_number']) ?>
 </td>
 
 <td>
-Walk-in Customer
+    <?= htmlspecialchars($sales['customer_name'])?>
 </td>
 
 <td>
-GHS 150
+GHS <?= htmlspecialchars($sales['total_amount'])?>
 </td>
 
 <td>
-21/07/26
+<?= (new DateTime($sales['created_at']))->format('d F Y') ?>
 </td>
 
 
 </tr>
-
-
-
-<tr>
-
-<td>
-INV-00002
-</td>
-
-<td>
-Kwame
-</td>
-
-<td>
-GHS 80
-</td>
-
-<td>
-21/07/26
-</td>
-
-
-</tr>
-
-
-
+<?php endforeach ?>
 </tbody>
+<?php endif ?>
 
 
 </table>
@@ -287,52 +265,31 @@ Low Stock
 
 </div>
 
-
-
+<?php if(empty($lowStockTable)):?>
+    No product has low stock.
+<?php else:?>
 <div class="card-body">
 
 
 <ul class="list-group">
 
-
+<?php foreach($lowStockTable as $stock): ?>
 <li class="list-group-item d-flex justify-content-between">
 
-Coca Cola
+<?= htmlspecialchars($stock['name']) ?>
 
-<span class="badge bg-danger">
-5 left
+<span class="<?=  $stock['quantity'] < 5 ? 'badge bg-danger': 'badge bg-warning'?>">
+    <?= htmlspecialchars($stock['quantity']) ?> left
 </span>
 
 </li>
-
-
-<li class="list-group-item d-flex justify-content-between">
-
-Bread
-
-<span class="badge bg-warning">
-10 left
-</span>
-
-</li>
-
-
-
-<li class="list-group-item d-flex justify-content-between">
-
-Rice
-
-<span class="badge bg-danger">
-3 left
-</span>
-
-</li>
-
+<?php endforeach?>
 
 </ul>
 
 
 </div>
+<?php endif ?>
 
 
 </div>
