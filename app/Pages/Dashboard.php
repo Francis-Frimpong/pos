@@ -9,11 +9,11 @@ Dashboard
 </h2>
 
 
-<button class="btn btn-primary">
+<a class="btn btn-primary" href="/pos/sales">
 
 + New Sale
 
-</button>
+</a>
 
 
 </div>
@@ -45,7 +45,7 @@ Today's Sales
 
 
 <h3>
-GHS 2,450
+GHS <?= number_format(htmlspecialchars($todaysTotal['today_sales'] ?? 0), 2) ?>
 </h3>
 
 
@@ -74,7 +74,7 @@ Total Transactions
 
 
 <h3>
-45
+<?= htmlspecialchars($totalTransactions['transaction']) ?>
 </h3>
 
 
@@ -103,7 +103,7 @@ Total Products
 
 
 <h3>
-120
+    <?= htmlspecialchars($productTotal['product_name']) ?>
 </h3>
 
 
@@ -132,7 +132,7 @@ Low Stock Items
 
 
 <h3>
-8
+    <?= htmlspecialchars($lowStock['low_stock']) ?>
 </h3>
 
 
