@@ -8,9 +8,10 @@
 Reports Dashboard
 </h2>
 
-<button class="btn btn-success">
-Export Report
-</button>
+<a href="/pos/reports/pdf?start_date=<?= $_GET['start_date'] ?>&end_date=<?= $_GET['end_date'] ?>"
+class="btn btn-danger">
+Generate PDF
+</a>
 
 </div>
 
